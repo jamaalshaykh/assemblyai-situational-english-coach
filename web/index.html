@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" dir="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Situational English Coach</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Powered by AssemblyAI</p>
+        <h1>Situational English Coach</h1>
+        <p class="subtitle">Practice natural English through a live Urdu-to-English conversation.</p>
+      </div>
+      <div class="connection-wrap">
+        <span id="connection-dot" class="connection-dot"></span>
+        <span id="connection-status">Disconnected</span>
+      </div>
+    </header>
+
+    <section class="controls card">
+      <button id="start-button" class="button primary">Start conversation</button>
+      <button id="end-button" class="button danger" disabled>End conversation</button>
+      <button id="mute-button" class="button secondary" disabled>Mute microphone</button>
+      <button id="export-stt-button" class="button secondary">Export Raw AssemblyAI STT (.txt)</button>
+      <div class="mic-meter" aria-label="Microphone level">
+        <span>Mic level</span><div class="meter"><i id="mic-level"></i></div>
+      </div>
+      <span id="session-room" class="room-label">No active room</span>
+    </section>
+
+    <section class="stage-grid" aria-label="Conversation processing stages">
+      <article class="card stage stage-stt primary-stage">
+        <div class="stage-heading"><span class="stage-number">01</span><div><p class="eyebrow">AssemblyAI</p><h2>Speech recognition</h2></div><span id="state-badge" class="badge">Idle</span></div>
+        <div class="partial-box"><span class="label">Live partial</span><div id="partial-transcript" class="urdu-text" dir="auto">Waiting for speech…</div></div>
+        <div class="final-box"><span class="label">Final AssemblyAI transcript</span><div id="final-transcript" class="urdu-text" dir="auto">No finalized transcript yet.</div></div>
+        <div id="transcript-history" class="history" aria-live="polite"></div>
+        <dl class="facts">
+          <div><dt>Detected language</dt><dd id="detected-language">N/A</dd></div>
+          <div><dt>Confidence</dt><dd id="language-confidence">N/A</dd></div>
+          <div><dt>STT model</dt><dd id="stt-model">N/A</dd></div>
+          <div><dt>Steering</dt><dd id="stt-steering">N/A</dd></div>
+          <div><dt>Speech start</dt><dd id="speech-start">N/A</dd></div>
+          <div><dt>End of turn</dt><dd id="end-of-turn">N/A</dd></div>
+        </dl>
+      </article>
+
+      <article class="card stage stage-llm">
+        <div class="stage-heading"><span class="stage-number">02</span><div><p class="eyebrow">Groq</p><h2>Teaching response</h2></div><span id="llm-state" class="badge">Idle</span></div>
+        <div class="response-box"><span class="label">Exact transcript sent to LLM</span><div id="llm-input" dir="auto">N/A</div></div>
+        <div class="response-box accent"><span class="label">Generated English response</span><div id="llm-output">N/A</div></div>
+        <dl class="facts">
+          <div><dt>Model</dt><dd id="llm-model">N/A</dd></div>
+          <div><dt>LLM latency</dt><dd id="llm-latency">N/A</dd></div>
+          <div><dt>Token consumption</dt><dd id="token-usage">N/A</dd></div>
+        </dl>
+      </article>
+
+      <article class="card stage stage-tts">
+        <div class="stage-heading"><span class="stage-number">03</span><div><p class="eyebrow">AssemblyAI</p><h2>Voice playback</h2></div><span id="tts-state" class="badge">Idle</span></div>
+        <div class="response-box"><span class="label">Text submitted to TTS</span><div id="tts-input">N/A</div></div>
+        <dl class="facts">
+          <div><dt>Voice</dt><dd id="tts-voice">aai-kyla</dd></div>
+          <div><dt>Output language</dt><dd id="tts-language">English</dd></div>
+          <div><dt>Playback</dt><dd id="playback-status">N/A</dd></div>
+          <div><dt>Synthesis latency</dt><dd id="synthesis-latency">N/A</dd></div>
+          <div><dt>Interruption</dt><dd id="interruption-status">N/A</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="card telemetry">
+      <div class="section-heading"><div><p class="eyebrow">Runtime telemetry</p><h2>Conversation health</h2></div><span id="telemetry-note">Waiting for a session</span></div>
+      <div class="metrics-grid">
+        <div><span>Completed turns</span><strong id="completed-turns">0</strong></div>
+        <div><span>End-of-turn latency</span><strong id="eot-latency">N/A</strong></div>
+        <div><span>Voice-to-voice latency</span><strong id="voice-latency">N/A</strong></div>
+        <div><span>Interruptions</span><strong id="interruptions">0</strong></div>
+      </div>
+    </section>
+    <p id="error-message" class="error" role="alert"></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv/
+.venv311/
+venv/
+__pycache__/
+*.pyc
+*.wav
+*.mp3
+*.log
+node_modules/

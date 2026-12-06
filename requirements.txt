@@ -1,0 +1,11 @@
+assemblyai==1.10.14
+groq==1.7.0
+livekit==1.2.1
+livekit-agents==1.9.1
+livekit-api==2.0.1
+livekit-plugins-assemblyai==1.9.1
+livekit-plugins-openai==1.9.1
+livekit-plugins-silero==1.9.1
+openai==3.65.0
+PyAudio==0.2.14
+python-dotenv==1.2.4
