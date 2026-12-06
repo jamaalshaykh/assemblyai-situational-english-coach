@@ -203,27 +203,5 @@ Recommend migration only when evidence demonstrates improved learner outcomes at
 - The browser worker and server require separate running processes.
 - The verified environment requires removal of the configured dead localhost proxy before LiveKit Cloud access.
 
-## Security
 
-Permanent credentials remain on the backend. The frontend receives temporary LiveKit tokens.
 
-The repository ignore rules exclude:
-
-```text
-.env
-.env.*
-!.env.example
-.venv/
-.venv311/
-venv/
-__pycache__/
-*.pyc
-*.wav
-*.mp3
-*.log
-node_modules/
-```
-
-Never commit API keys, secrets, access tokens or private recordings.
-
-Verify the repository before publication.
